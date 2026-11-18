@@ -154,14 +154,19 @@ Formatting|\SFSoC|SFSoC|\textsc{sfsoc}|suppose for sake of contradiction
 Formatting|\DearFriends{Name}{Text}|drop cap|lettrine and calligra|letter opening
 Formatting|\AndyRunningTitle{Short title}|header|fancyhdr running head|optional even-page short title
 Formatting|\AndyStudentID{Text}|metadata|manual header text|optional student ID; display with studentid=true
-Formatting|\AndyBookMark[QED]|proof mark|manual TikZ tombstone|hollow: quoted from or closely follows a source
-Formatting|\AndyGeneralMark[AXM]|proof mark|manual TikZ tombstone|striped: general proof; optional provenance tag
-Formatting|\AndyOriginalMark[QED]|proof mark|manual TikZ tombstone|solid purple: highly original contribution
-Formatting|\AndyProofMark[Tag]{style}|proof mark|manual TikZ tombstone|low-level hollow/general/solid proof mark
-Formatting|\AndyCaseProgressMark{1}{3}|proof mark|manual TikZ tombstone|low-level completed/total case marker
-Formatting|\AndyTombstoneFootnote|footnote|manual footnote|short proof-mark and provenance explanation
+Formatting|\AndyBookMark[QED]|proof mark|square proof box|hollow: quoted from or closely follows a source
+Formatting|\AndyGeneralMark[AXM]|proof mark|square proof box with 45-degree hatch|striped: general proof; optional provenance tag
+Formatting|\AndyOriginalMark[QED]|proof mark|solid square proof box|solid purple: highly original contribution
+Formatting|\AndyProofMark[Tag]{style}|proof mark|square proof box|low-level hollow/general/solid proof mark
+Formatting|\AndyCaseProgressMark{1}{3}|proof mark|square proof box with diagonal fill|completed/total case fraction; supports any positive finite total
+Formatting|\AndyProofNotationFootnote|footnote|manual footnote|concise proof-mark and provenance explanation
+Formatting|\AndyTombstoneFootnote|footnote|manual footnote|backwards-compatible alias for the proof notation footnote
 Formatting|\AndyProofNotationAppendix|heading|manual section text|long proof-mark and provenance explanation
 Formatting|\AndyOrnamentBreak|rule|manual ornament and rules|Angus-inspired decorative divider
+Standard LaTeX|\title{Text}|title|standard LaTeX|required document title field
+Standard LaTeX|\author{Text}|author|standard LaTeX|author field
+Standard LaTeX|\date{Text}|date|standard LaTeX|use empty braces to suppress the date or enter a fixed date
+Standard LaTeX|\setcounter{page}{0}|page 0|\setcounter{page}{0}|start PDF page numbering at zero
 Environments|definition / DefinitionBlock|statement|amsthm newtheorem / breakable tcolorbox|shared subsection counter
 Environments|lemma / LemmaBlock|statement|amsthm newtheorem / breakable tcolorbox|shared subsection counter
 Environments|proposition / PropositionBlock|statement|amsthm newtheorem / breakable tcolorbox|shared subsection counter
@@ -181,4 +186,19 @@ Environments|nproposition / ncorollary / nremark|statement|proposition / corolla
 Environments|nchaff / naside / nclaim|statement|chaff / aside / claim|legacy aliases
 
 Environments|IffForwardProof / IffBackwardProof|proof|amsthm proof with custom qedsymbol|biconditional directions; optional provenance tag
-Environments|CaseProof / AndyCase|proof|manual case list with progress marks|automatic “Proceed by cases” and progressive tombstones
+Environments|CaseProof / AndyCase|proof|manual case list with square progress marks|automatic “Proceed by cases”; diagonal fill advances by 1/N of the box area
+
+Style options|header=book|book header|—|default: alternating section/title heads and double rule
+Style options|header=plain|plain header|—|simple running head and rule
+Style options|header=minimal|minimal header|—|title, author, date, class, and current section index; ID is separately toggleable
+Style options|header=none|no running header|—|removes running head; page number stays in footer
+Style options|font=times|Times-family font|—|default; portable Times-style text using mathptmx
+Style options|font=latinmodern|Latin Modern font|—|Latin Modern text and mathematics
+Style options|font=typewriter|typewriter font|—|monospaced prose, traditional math symbols, indented paragraphs, and roomier leading
+Style options|accent=purple|purple accent|—|default accent color
+Style options|accent=black|black accent|—|black headings and rules
+Style options|sectionrules=true or false|section rule toggle|—|true by default; false removes the line under section headings
+Style options|showsectionnumbers=false or true|section numbering toggle|—|false by default; true prints main section numbers
+Style options|studentid=false or true|student ID toggle|—|false by default; set true with header=minimal and set the AndyStudentID field
+Style options|bibliography=manual|manual bibliography|—|default; use thebibliography or document-selected style
+Style options|bibliography=angus|Angus bibliography|—|optional alphabetic BibLaTeX style; requires Biber

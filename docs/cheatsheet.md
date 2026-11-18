@@ -256,14 +256,24 @@ Return the complete main.tex and a brief list of required project files.
 | — | `\DearFriends{Name}{Text}` | `lettrine and calligra` | letter opening |
 | — | `\AndyRunningTitle{Short title}` | `fancyhdr running head` | optional even-page short title |
 | — | `\AndyStudentID{Text}` | `manual header text` | optional student ID; display with studentid=true |
-| — | `\AndyBookMark[QED]` | `manual TikZ tombstone` | hollow: quoted from or closely follows a source |
-| — | `\AndyGeneralMark[AXM]` | `manual TikZ tombstone` | striped: general proof; optional provenance tag |
-| — | `\AndyOriginalMark[QED]` | `manual TikZ tombstone` | solid purple: highly original contribution |
-| — | `\AndyProofMark[Tag]{style}` | `manual TikZ tombstone` | low-level hollow/general/solid proof mark |
-| — | `\AndyCaseProgressMark{1}{3}` | `manual TikZ tombstone` | low-level completed/total case marker |
-| — | `\AndyTombstoneFootnote` | `manual footnote` | short proof-mark and provenance explanation |
+| — | `\AndyBookMark[QED]` | `square proof box` | hollow: quoted from or closely follows a source |
+| — | `\AndyGeneralMark[AXM]` | `square proof box with 45-degree hatch` | striped: general proof; optional provenance tag |
+| — | `\AndyOriginalMark[QED]` | `solid square proof box` | solid purple: highly original contribution |
+| — | `\AndyProofMark[Tag]{style}` | `square proof box` | low-level hollow/general/solid proof mark |
+| — | `\AndyCaseProgressMark{1}{3}` | `square proof box with diagonal fill` | completed/total case fraction; supports any positive finite total |
+| — | `\AndyProofNotationFootnote` | `manual footnote` | concise proof-mark and provenance explanation |
+| — | `\AndyTombstoneFootnote` | `manual footnote` | backwards-compatible alias for the proof notation footnote |
 | — | `\AndyProofNotationAppendix` | `manual section text` | long proof-mark and provenance explanation |
 | — | `\AndyOrnamentBreak` | `manual ornament and rules` | Angus-inspired decorative divider |
+
+## Standard LaTeX
+
+| Printed | With package | Without package | Use |
+|:--|:--|:--|:--|
+| — | `\title{Text}` | `standard LaTeX` | required document title field |
+| — | `\author{Text}` | `standard LaTeX` | author field |
+| — | `\date{Text}` | `standard LaTeX` | use empty braces to suppress the date or enter a fixed date |
+| — | `\setcounter{page}{0}` | `\setcounter{page}{0}` | start PDF page numbering at zero |
 
 ## Environments
 
@@ -287,4 +297,23 @@ Return the complete main.tex and a brief list of required project files.
 | — | `nproposition / ncorollary / nremark` | `proposition / corollary / remark` | legacy aliases |
 | — | `nchaff / naside / nclaim` | `chaff / aside / claim` | legacy aliases |
 | — | `IffForwardProof / IffBackwardProof` | `amsthm proof with custom qedsymbol` | biconditional directions; optional provenance tag |
-| — | `CaseProof / AndyCase` | `manual case list with progress marks` | automatic “Proceed by cases” and progressive tombstones |
+| — | `CaseProof / AndyCase` | `manual case list with square progress marks` | automatic “Proceed by cases”; diagonal fill advances by 1/N of the box area |
+
+## Style options
+
+| Printed | With package | Without package | Use |
+|:--|:--|:--|:--|
+| — | `header=book` | `—` | default: alternating section/title heads and double rule |
+| — | `header=plain` | `—` | simple running head and rule |
+| — | `header=minimal` | `—` | title, author, date, class, and current section index; ID is separately toggleable |
+| — | `header=none` | `—` | removes running head; page number stays in footer |
+| — | `font=times` | `—` | default; portable Times-style text using mathptmx |
+| — | `font=latinmodern` | `—` | Latin Modern text and mathematics |
+| — | `font=typewriter` | `—` | monospaced prose, traditional math symbols, indented paragraphs, and roomier leading |
+| — | `accent=purple` | `—` | default accent color |
+| — | `accent=black` | `—` | black headings and rules |
+| — | `sectionrules=true or false` | `—` | true by default; false removes the line under section headings |
+| — | `showsectionnumbers=false or true` | `—` | false by default; true prints main section numbers |
+| — | `studentid=false or true` | `—` | false by default; set true with header=minimal and set the AndyStudentID field |
+| — | `bibliography=manual` | `—` | default; use thebibliography or document-selected style |
+| — | `bibliography=angus` | `—` | optional alphabetic BibLaTeX style; requires Biber |

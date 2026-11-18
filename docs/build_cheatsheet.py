@@ -37,9 +37,15 @@ out = [
     "",
 ]
 current = None
-nonmath = {"rule", "text", "heading", "title", "title page", "page 0", "header",
+nonmath = {"—", "rule", "text", "heading", "title", "author", "date", "title page", "page 0", "header",
            "metadata", "WLOG", "WTS", "WRT", "SFSoC", "drop cap", "statement", "proof",
-           "proof mark", "footnote"}
+           "proof mark", "square proof box", "square proof box with 45-degree hatch",
+           "solid square proof box", "square proof box with diagonal fill",
+           "footnote", "manual footnote", "book header", "plain header", "minimal header",
+           "no running header", "Times-family font", "Latin Modern font",
+           "typewriter font", "purple accent", "black accent",
+           "section rule toggle", "section numbering toggle", "student ID toggle",
+           "manual bibliography", "Angus bibliography"}
 for category, source, display, ordinary, meaning in rows:
     if category != current:
         if current is not None:
@@ -60,7 +66,7 @@ out.append("")
 # are detokenized, so braces and backslashes print without expansion.
 tex = [
     r"\documentclass[9pt,letterpaper,twoside]{extarticle}",
-    r"\usepackage[margin=.68in,headheight=40pt]{geometry}",
+    r"\usepackage[margin=.68in,headheight=42pt]{geometry}",
     r"\usepackage[kripke]{andyspackage}",
     r"\usepackage[header=book,font=times,accent=purple]{andysnotes}",
     r"\usepackage{longtable}",

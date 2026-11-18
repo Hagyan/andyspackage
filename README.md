@@ -12,7 +12,7 @@ A modular LaTeX starter for Andrew M. Hagy's mathematics and logic writing.
   symbol, and ordinary LaTeX, generated from docs/commands.psv.
 - docs/llm-prompt.txt: reusable instruction for transcribing notes.
 - docs/ETIQUETTE.md: living writing, notation, proof-mark, and workflow preferences.
-- examples/proof-marks.tex: examples of direction proofs, casework, and tombstones.
+- examples/proof-marks.tex: examples of directional square marks and casework.
 - notes/problems.tex: an uncompiled historical design note. Its final
   command is incomplete; do not input it into a document.
 - beamer/README.md: reserved for a future slide theme.
@@ -30,6 +30,11 @@ that need the revision; existing copies do not automatically track the master.
 To publish a local edit, commit and push it to the repository. In Overleaf,
 replace the matching file in the project with the updated version and recompile.
 
+The printable guides are generated from their `.tex` sources. Rebuild them
+with pdfLaTeX after changing the sources. `downloads/AndysPackage-Overleaf-Starter.zip`
+is the compact starter project for a new Overleaf document; the full repository
+archive contains the documentation and examples as well.
+
 In main.tex, leave one notation line and one style line uncommented.
 The lines for book, plain, minimal, and no header are ready for selection by
 moving the percent sign. The minimal header shows title, author, date, current
@@ -42,10 +47,16 @@ A zero-indexed page counter is shown by default.
 ## Proof marks and style preferences
 
 See [docs/ETIQUETTE.md](docs/ETIQUETTE.md) for the living style guide and
-[examples/proof-marks.tex](examples/proof-marks.tex) for the tombstone API.
-The default font remains Times. Use `font=typewriter` for the alternate inspired
-by the supplied 1967 dissertation; this pairs typewritten prose with traditional
-mathematical symbols while preserving Times as the default.
+[examples/proof-marks.tex](examples/proof-marks.tex) for the proof-box API.
+Proof endings are square shaded boxes: hollow for source-following proofs,
+striped for general proofs, and solid purple for highly original work.
+Directional fills and arbitrary finite case-progress fills use the same
+45-degree hatch.
+
+The default is a portable Times-family face with purple accents. Choose
+`font=latinmodern` for Latin Modern or `font=typewriter` for the alternate
+inspired by the supplied 1967 dissertation. Typewriter mode pairs monospaced
+prose with traditional mathematical symbols while preserving Times as default.
 
 ## Existing documents
 
@@ -69,8 +80,8 @@ manual thebibliography list is also available in main.tex.
 
 ## Updating the command library
 
-1. Add a documented public command to andyspackage.sty.
-2. Add a mapping and a brief semantic note in docs/commands.psv,
+1. Add a documented public command to the relevant `.sty` file.
+2. Add a mapping and a brief semantic note in `docs/commands.psv`,
    then run `python3 docs/build_cheatsheet.py` to regenerate both source
    formats; compile `docs/cheatsheet.tex` for the printable PDF.
 3. Update docs/symbols.tex if the symbol needs an explanation beyond

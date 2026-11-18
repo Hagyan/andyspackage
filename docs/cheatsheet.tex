@@ -1,5 +1,5 @@
 \documentclass[9pt,letterpaper,twoside]{extarticle}
-\usepackage[margin=.68in,headheight=40pt]{geometry}
+\usepackage[margin=.68in,headheight=42pt]{geometry}
 \usepackage[kripke]{andyspackage}
 \usepackage[header=book,font=times,accent=purple]{andysnotes}
 \usepackage{longtable}
@@ -508,21 +508,45 @@ Printed & With package & Without package & Use \\
 \addlinespace[.2em]
 \textemdash & \texttt{\detokenize{\AndyStudentID{Text}}} & \texttt{\detokenize{manual header text}} & optional student ID; display with studentid=true \\
 \addlinespace[.2em]
-\textemdash & \texttt{\detokenize{\AndyBookMark[QED]}} & \texttt{\detokenize{manual TikZ tombstone}} & hollow: quoted from or closely follows a source \\
+\textemdash & \texttt{\detokenize{\AndyBookMark[QED]}} & \texttt{\detokenize{square proof box}} & hollow: quoted from or closely follows a source \\
 \addlinespace[.2em]
-\textemdash & \texttt{\detokenize{\AndyGeneralMark[AXM]}} & \texttt{\detokenize{manual TikZ tombstone}} & striped: general proof; optional provenance tag \\
+\textemdash & \texttt{\detokenize{\AndyGeneralMark[AXM]}} & \texttt{\detokenize{square proof box with 45-degree hatch}} & striped: general proof; optional provenance tag \\
 \addlinespace[.2em]
-\textemdash & \texttt{\detokenize{\AndyOriginalMark[QED]}} & \texttt{\detokenize{manual TikZ tombstone}} & solid purple: highly original contribution \\
+\textemdash & \texttt{\detokenize{\AndyOriginalMark[QED]}} & \texttt{\detokenize{solid square proof box}} & solid purple: highly original contribution \\
 \addlinespace[.2em]
-\textemdash & \texttt{\detokenize{\AndyProofMark[Tag]{style}}} & \texttt{\detokenize{manual TikZ tombstone}} & low-level hollow/general/solid proof mark \\
+\textemdash & \texttt{\detokenize{\AndyProofMark[Tag]{style}}} & \texttt{\detokenize{square proof box}} & low-level hollow/general/solid proof mark \\
 \addlinespace[.2em]
-\textemdash & \texttt{\detokenize{\AndyCaseProgressMark{1}{3}}} & \texttt{\detokenize{manual TikZ tombstone}} & low-level completed/total case marker \\
+\textemdash & \texttt{\detokenize{\AndyCaseProgressMark{1}{3}}} & \texttt{\detokenize{square proof box with diagonal fill}} & completed/total case fraction; supports any positive finite total \\
 \addlinespace[.2em]
-\textemdash & \texttt{\detokenize{\AndyTombstoneFootnote}} & \texttt{\detokenize{manual footnote}} & short proof-mark and provenance explanation \\
+\textemdash & \texttt{\detokenize{\AndyProofNotationFootnote}} & \texttt{\detokenize{manual footnote}} & concise proof-mark and provenance explanation \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{\AndyTombstoneFootnote}} & \texttt{\detokenize{manual footnote}} & backwards-compatible alias for the proof notation footnote \\
 \addlinespace[.2em]
 \textemdash & \texttt{\detokenize{\AndyProofNotationAppendix}} & \texttt{\detokenize{manual section text}} & long proof-mark and provenance explanation \\
 \addlinespace[.2em]
 \textemdash & \texttt{\detokenize{\AndyOrnamentBreak}} & \texttt{\detokenize{manual ornament and rules}} & Angus-inspired decorative divider \\
+\addlinespace[.2em]
+\bottomrule
+\end{longtable}
+
+\section{Standard LaTeX}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{.13\textwidth}p{.25\textwidth}p{.34\textwidth}p{.22\textwidth}@{}}
+\toprule
+Printed & With package & Without package & Use \\
+\midrule
+\endfirsthead
+\toprule
+Printed & With package & Without package & Use \\
+\midrule
+\endhead
+\textemdash & \texttt{\detokenize{\title{Text}}} & \texttt{\detokenize{standard LaTeX}} & required document title field \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{\author{Text}}} & \texttt{\detokenize{standard LaTeX}} & author field \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{\date{Text}}} & \texttt{\detokenize{standard LaTeX}} & use empty braces to suppress the date or enter a fixed date \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{\setcounter{page}{0}}} & \texttt{\detokenize{\setcounter{page}{0}}} & start PDF page numbering at zero \\
 \addlinespace[.2em]
 \bottomrule
 \end{longtable}
@@ -574,7 +598,49 @@ Printed & With package & Without package & Use \\
 \addlinespace[.2em]
 \textemdash & \texttt{\detokenize{IffForwardProof / IffBackwardProof}} & \texttt{\detokenize{amsthm proof with custom qedsymbol}} & biconditional directions; optional provenance tag \\
 \addlinespace[.2em]
-\textemdash & \texttt{\detokenize{CaseProof / AndyCase}} & \texttt{\detokenize{manual case list with progress marks}} & automatic “Proceed by cases” and progressive tombstones \\
+\textemdash & \texttt{\detokenize{CaseProof / AndyCase}} & \texttt{\detokenize{manual case list with square progress marks}} & automatic “Proceed by cases”; diagonal fill advances by 1/N of the box area \\
+\addlinespace[.2em]
+\bottomrule
+\end{longtable}
+
+\section{Style options}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{.13\textwidth}p{.25\textwidth}p{.34\textwidth}p{.22\textwidth}@{}}
+\toprule
+Printed & With package & Without package & Use \\
+\midrule
+\endfirsthead
+\toprule
+Printed & With package & Without package & Use \\
+\midrule
+\endhead
+\textemdash & \texttt{\detokenize{header=book}} & \texttt{\detokenize{—}} & default: alternating section/title heads and double rule \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{header=plain}} & \texttt{\detokenize{—}} & simple running head and rule \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{header=minimal}} & \texttt{\detokenize{—}} & title, author, date, class, and current section index; ID is separately toggleable \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{header=none}} & \texttt{\detokenize{—}} & removes running head; page number stays in footer \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{font=times}} & \texttt{\detokenize{—}} & default; portable Times-style text using mathptmx \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{font=latinmodern}} & \texttt{\detokenize{—}} & Latin Modern text and mathematics \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{font=typewriter}} & \texttt{\detokenize{—}} & monospaced prose, traditional math symbols, indented paragraphs, and roomier leading \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{accent=purple}} & \texttt{\detokenize{—}} & default accent color \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{accent=black}} & \texttt{\detokenize{—}} & black headings and rules \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{sectionrules=true or false}} & \texttt{\detokenize{—}} & true by default; false removes the line under section headings \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{showsectionnumbers=false or true}} & \texttt{\detokenize{—}} & false by default; true prints main section numbers \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{studentid=false or true}} & \texttt{\detokenize{—}} & false by default; set true with header=minimal and set the AndyStudentID field \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{bibliography=manual}} & \texttt{\detokenize{—}} & default; use thebibliography or document-selected style \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{bibliography=angus}} & \texttt{\detokenize{—}} & optional alphabetic BibLaTeX style; requires Biber \\
 \addlinespace[.2em]
 \bottomrule
 \end{longtable}

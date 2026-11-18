@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{andysnotes}[2026/10/19 v2.1 Andrew Hagy document style]
+\ProvidesPackage{andysnotes}[2026/11/18 v2.2 Andrew Hagy document style]
 
 \RequirePackage{kvoptions}
 \SetupKeyvalOptions{family=andysnotes,prefix=andysnotes@}
@@ -68,7 +68,7 @@
   \setlength{\parindent}{1.5em}\setlength{\parskip}{0pt}%
   \linespread{1.12}\AtBeginDocument{\raggedright}%
 }{}
-\setlength{\headheight}{40pt}
+\setlength{\headheight}{42pt}
 
 % Headers: book, plain, minimal, or none. The minimal and none styles put
 % the page number in the footer. Student ID display is opt-in.
@@ -300,34 +300,51 @@
 
 
 \makeatletter
-% Tombstone fill describes source/originality; the label records provenance.
-\newcommand{\andy@tombstone}[2]{%
+% Diagonal square proof boxes. The fraction is the shaded area of the box;
+% the square-root offset keeps each case's area increment exactly 1/N.
+% Style `left` grows from the upper-left; all other progressive styles grow
+% from the lower-right. The 45-degree hatch is shared by every mark.
+\newcommand{\andy@progressfill}[2]{%
+  \pgfmathsetmacro{\andy@fraction}{#2}%
+  \ifdim\andy@fraction pt<.5pt
+    \pgfmathsetmacro{\andy@leg}{.62*sqrt(2*\andy@fraction)}%
+    \ifstrequal{#1}{left}{%
+      \fill[andyaccent!12] (0,.62)--(0,{.62-\andy@leg})--(\andy@leg,.62)--cycle;
+      \fill[pattern=north east lines,pattern color=andyaccent]
+        (0,.62)--(0,{.62-\andy@leg})--(\andy@leg,.62)--cycle;
+    }{%
+      \fill[andyaccent!12] (.62,0)--(.62,\andy@leg)--({.62-\andy@leg},0)--cycle;
+      \fill[pattern=north east lines,pattern color=andyaccent]
+        (.62,0)--(.62,\andy@leg)--({.62-\andy@leg},0)--cycle;
+    }%
+  \else
+    \pgfmathsetmacro{\andy@leg}{.62*sqrt(2*(1-\andy@fraction))}%
+    \ifstrequal{#1}{left}{%
+      \fill[andyaccent!12] (0,0)--(0,.62)--(.62,.62)--(.62,\andy@leg)--({.62-\andy@leg},0)--cycle;
+      \fill[pattern=north east lines,pattern color=andyaccent]
+        (0,0)--(0,.62)--(.62,.62)--(.62,\andy@leg)--({.62-\andy@leg},0)--cycle;
+    }{%
+      \fill[andyaccent!12] (0,0)--(.62,0)--(.62,.62)--(\andy@leg,.62)--(0,{.62-\andy@leg})--cycle;
+      \fill[pattern=north east lines,pattern color=andyaccent]
+        (0,0)--(.62,0)--(.62,.62)--(\andy@leg,.62)--(0,{.62-\andy@leg})--cycle;
+    }%
+  \fi
+}
+\newcommand{\andy@proofbox}[2]{%
   \begin{tikzpicture}[baseline=-.32ex,x=1em,y=1em]
-    \path[fill=white] (0,0)--(0,.72) arc[start angle=180,end angle=0,radius=.35em]--(.7,0)--cycle;
+    \path[fill=white] (0,0) rectangle (.62,.62);
     \begin{scope}
-      \clip (0,0)--(0,.72) arc[start angle=180,end angle=0,radius=.35em]--(.7,0)--cycle;
-      \ifdefstring{#1}{solid}{\fill[andyaccent!65](0,0) rectangle (.7,1.1);}{%
-        \ifdefstring{#1}{hollow}{}{%
-          \pgfmathsetmacro{\andy@fraction}{#2}
-          \ifdefstring{#1}{right}{%
-            \fill[andyaccent!12] ({.7*(1-\andy@fraction)},0) rectangle (.7,1.1);
-            \fill[pattern=north east lines,pattern color=andyaccent]
-              ({.7*(1-\andy@fraction)},0) rectangle (.7,1.1);
-          }{%
-            \fill[andyaccent!12] (0,0) rectangle ({.7*\andy@fraction},1.1);
-            \fill[pattern=north east lines,pattern color=andyaccent]
-              (0,0) rectangle ({.7*\andy@fraction},1.1);
-          }%
-        }%
+      \clip (0,0) rectangle (.62,.62);
+      \ifstrequal{#1}{solid}{\fill[andyaccent!65](0,0) rectangle (.62,.62);}{%
+        \ifstrequal{#1}{hollow}{}{\andy@progressfill{#1}{#2}}%
       }%
     \end{scope}
-    \draw[andyaccent,line width=.55pt](0,0)--(0,.72)
-      arc[start angle=180,end angle=0,radius=.35em]--(.7,0)--cycle;
+    \draw[andyaccent,line width=.55pt](0,0) rectangle (.62,.62);
   \end{tikzpicture}%
 }
 \newcommand{\AndyProofMark}[2][QED]{%
   \ensuremath{\vcenter{\hbox{\microtypesetup{expansion=false}\begin{tabular}{c}
-    \andy@tombstone{#2}{1}\\[-.45em]{\scriptsize\texttt{#1}}
+    \andy@proofbox{#2}{1}\\[-.45em]{\scriptsize\texttt{#1}}
   \end{tabular}}}}%
 }
 \newcommand{\AndyBookMark}[1][QED]{\AndyProofMark[#1]{hollow}}
@@ -336,14 +353,14 @@
 \renewcommand{\qedsymbol}{\AndyGeneralMark[QED]}
 \newcommand{\andy@directionmark}[3]{%
   \ensuremath{\vcenter{\hbox{\microtypesetup{expansion=false}\begin{tabular}{c}
-    \andy@tombstone{#1}{.5}\\[-.45em]{\scriptsize $#2$}\\[-.55em]{\scriptsize\texttt{#3}}
+    \andy@proofbox{#1}{.5}\\[-.45em]{\scriptsize $#2$}\\[-.55em]{\scriptsize\texttt{#3}}
   \end{tabular}}}}%
 }
 \NewDocumentEnvironment{IffForwardProof}{O{QED}}
-  {\begingroup\renewcommand{\qedsymbol}{\andy@directionmark{general}{\rightarrow}{#1}}\begin{proof}[Forward direction]}
+  {\begingroup\renewcommand{\qedsymbol}{\andy@directionmark{left}{\rightarrow}{#1}}\begin{proof}[Forward direction]}
   {\end{proof}\endgroup}
 \NewDocumentEnvironment{IffBackwardProof}{O{QED}}
-  {\begingroup\renewcommand{\qedsymbol}{\andy@directionmark{right}{\leftarrow}{#1}}\begin{proof}[Backward direction]}
+  {\begingroup\renewcommand{\qedsymbol}{\andy@directionmark{general}{\leftarrow}{#1}}\begin{proof}[Backward direction]}
   {\end{proof}\endgroup}
 
 \newcounter{andycase}
@@ -358,17 +375,22 @@
   {\hfill\AndyCaseProgressMark{\value{andycase}}{\value{andycasetotal}}\par}
 \newcommand{\AndyCaseProgressMark}[2]{%
   \parbox{2.3em}{\centering
-    \andy@tombstone{general}{\the\numexpr#1\relax/\the\numexpr#2\relax}\\[-.45em]
+    \andy@proofbox{general}{\the\numexpr#1\relax/\the\numexpr#2\relax}\\[-.45em]
     {\tiny\texttt{\number#1/\number#2}}}}
-\newcommand{\AndyTombstoneFootnote}{\footnote{Hollow marks a proof by the book; striped marks a general proof; solid purple marks a highly original contribution. QED denotes human proof, XM (Ex machina) largely unedited machine output, and AXM (Auxilium ex machina) machine assistance shaped by a human.}}
+% Short proof-mark explanation for use on the page. Retain the historical
+% command as an alias so existing documents continue to compile.
+\newcommand{\AndyProofNotationFootnote}{\footnote{A hollow square marks a proof quoted from or closely following a source; a striped square marks a general proof; a solid purple square marks a highly original contribution. QED denotes human proof, XM (Ex machina) largely unedited machine output, and AXM (Auxilium ex machina) machine assistance shaped by a human.}}
+\let\AndyTombstoneFootnote\AndyProofNotationFootnote
 \newcommand{\AndyProofNotationAppendix}{%
   \section*{Proof marks and machine assistance}
-  A hollow tombstone marks a proof quoted from or closely following a source.
-  A striped tombstone marks a general proof. A fully shaded tombstone marks a
-  highly original contribution. In case analysis, the striped fill advances
-  horizontally after each case; the fraction reports completed cases.
+  A hollow square marks a proof quoted from or closely following a source.
+  A striped square marks a general proof. A fully shaded square marks a
+  highly original contribution. In case analysis, the square's striped area
+  advances diagonally from the lower-right; each case adds exactly one
+  equal fraction of the box's area, and the fraction reports cases completed.
   A biconditional may be proved in separate forward and backward directions,
-  each ending with a half-striped directional tombstone.
+  each ending with a half-striped directional square. The forward arrow fills
+  from the upper-left; the backward arrow fills from the lower-right.
   \textsf{QED} denotes a human proof. \textsf{XM} (Ex machina) denotes a proof
   generated by a machine with little or no human alteration. \textsf{AXM}
   (Auxilium ex machina) denotes a proof developed with machine assistance and
