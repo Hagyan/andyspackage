@@ -108,7 +108,7 @@ for category, source, display, ordinary, meaning in rows:
         printed = r"\textsc{" + display + "}" if display in {"WLOG", "WTS", "WRT", "SFSoC"} else r"\textemdash"
     else:
         printed = "$" + display + "$"
-    tex.append(printed + r" & \texttt{\detokenize{" + source + r"}} & \texttt{\detokenize{" + ordinary + "}} & " + meaning + r" \\")
+    tex.append(printed + r" & \texttt{\detokenize{" + source + r"}} & \texttt{\detokenize{" + ordinary + "}} & " + meaning.replace("&", r"\&") + r" \\")
     tex.append(r"\addlinespace[.2em]")
 tex += [r"\bottomrule", r"\end{longtable}", r"\end{document}", ""]
 (root / "docs/cheatsheet.tex").write_text("\n".join(tex))
