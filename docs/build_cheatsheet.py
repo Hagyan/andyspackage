@@ -117,7 +117,7 @@ public = set()
 for file in ("andyspackage.sty", "andysnotes.sty"):
     src = (root / file).read_text()
     for a, b in re.findall(
-        r"\\(?:newcommand|providecommand|renewcommand|NewDocumentCommand|"
+        r"\\(?:newcommand|providecommand|renewcommand|NewDocumentCommand|RenewDocumentCommand|ProvideDocumentCommand|"
         r"DeclareMathOperator|DeclarePairedDelimiter)\s*"
         r"(?:\{\\([A-Za-z@]+)\}|\\([A-Za-z@]+))", src):
         name = a or b
