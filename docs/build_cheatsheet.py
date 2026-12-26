@@ -108,7 +108,7 @@ for category, source, display, ordinary, meaning in rows:
         printed = r"\textsc{" + display + "}" if display in {"WLOG", "WTS", "WRT", "SFSoC"} else r"\textemdash"
     else:
         printed = "$" + display + "$"
-    tex.append(printed + r" & \texttt{\detokenize{" + source + r"}} & \texttt{\detokenize{" + ordinary + "}} & " + meaning + r" \\")
+    tex.append(printed + r" & \texttt{\detokenize{" + source + r"}} & \texttt{\detokenize{" + ordinary + "}} & " + meaning.replace("&", r"\&") + r" \\")
     tex.append(r"\addlinespace[.2em]")
 tex += [r"\bottomrule", r"\end{longtable}", r"\end{document}", ""]
 (root / "docs/cheatsheet.tex").write_text("\n".join(tex))
@@ -117,7 +117,7 @@ public = set()
 for file in ("andyspackage.sty", "andysnotes.sty"):
     src = (root / file).read_text()
     for a, b in re.findall(
-        r"\\(?:newcommand|providecommand|renewcommand|NewDocumentCommand|"
+        r"\\(?:newcommand|providecommand|renewcommand|NewDocumentCommand|RenewDocumentCommand|ProvideDocumentCommand|"
         r"DeclareMathOperator|DeclarePairedDelimiter)\s*"
         r"(?:\{\\([A-Za-z@]+)\}|\\([A-Za-z@]+))", src):
         name = a or b
